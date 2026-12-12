@@ -47,7 +47,7 @@ function AboutPage() {
         <div className={`${container} ${sectionY} grid gap-12 lg:grid-cols-[1fr_2fr]`}>
           <SectionLabel index="02">Mission</SectionLabel>
           <Reveal>
-            <p className="display max-w-3xl text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.12]">
+            <p className="display max-w-3xl text-[clamp(1.75rem,3.6vw,3rem)] leading-[0.8]">
               We built NEXORA7 to simplify your digital life. No more juggling between tabs, apps or websites. Everything
               essential — search, news, sports, weather, AI tools, social platforms, games — flows together in one
               smooth, intuitive interface.

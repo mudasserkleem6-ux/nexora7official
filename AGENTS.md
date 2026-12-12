@@ -39,3 +39,4 @@ use the editor.
 - Colours for WebGL are constants in `NexoraCore.tsx` mirroring tokens in `src/styles.css`; everything else uses semantic tokens. Why: WebGL cannot read CSS variables.
 - Contact messages are saved and emailed by `src/lib/contact.functions.ts`; validation rules live in `src/lib/contact.schema.ts` and are tested in `src/test/contact-schema.test.ts`.
 - Canonical and og:url come from the root route's origin loader; never hardcode a host.
+- Heading font is a local `@font-face` in `src/styles.css` with `size-adjust`; resize headings there and body text via the `--text-*` tokens, not per-page classes. Why: one place controls type scale.

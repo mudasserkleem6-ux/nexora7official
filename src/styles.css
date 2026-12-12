@@ -12,6 +12,27 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
+ * Heading font. Orbitron is far wider than the body font, so size-adjust scales its glyphs
+ * while every text-* size class keeps working. Change heading size here, in one place.
+ */
+@font-face {
+  font-family: "Orbitron Display";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  size-adjust: 55%;
+  src: url("../node_modules/@fontsource-variable/orbitron/files/orbitron-latin-wght-normal.woff2") format("woff2");
+}
+
+/* Body text scale, one step larger than Tailwind's defaults. */
+@theme {
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+}
+
+/*
  * Design system definition.
  *
  * The design lives in this file: oklch color tokens on the shadcn variables
@@ -72,7 +93,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --color-success: var(--success);
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-display: "Orbitron Display", "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
 }
 
@@ -152,16 +173,17 @@
 /* Small uppercase mono label used for eyebrows, metadata and indices. */
 @utility label-mono {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
 @utility display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 0.98;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  /* Glyphs are scaled to 55%, so this reads as roughly 1.2. */
+  line-height: 0.66;
 }
 
 /* Text link with a hairline that draws in on hover. */
@@ -193,13 +215,15 @@
 @media (prefers-reduced-motion: no-preference) {
   .js .reveal {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(72px) scale(0.94);
+    filter: blur(12px);
   }
   .js .reveal-line > span {
-    transform: translateY(110%);
+    opacity: 0;
+    transform: translateY(120%) rotate(8deg);
   }
   .page-enter {
-    animation: page-in 0.7s var(--ease-out-expo) backwards;
+    animation: page-in 1s var(--ease-out-expo) backwards;
   }
   .float-slow {
     animation: float-slow 9s ease-in-out infinite;
@@ -213,12 +237,14 @@
 }
 .reveal-line > span {
   display: block;
+  transform-origin: 0 100%;
 }
 
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(48px) scale(0.98);
+    filter: blur(10px);
   }
 }
 @keyframes float-slow {
