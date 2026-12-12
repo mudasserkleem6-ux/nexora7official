@@ -31,7 +31,10 @@ export function Reveal({ children, className, delay = 0, as = "div", immediate =
       duration: 1.4,
       delay,
       ease: "expo.out",
-      clearProps: "filter",
+      // Inline "none" beats the hidden-state CSS; clearing the prop would bring the blur back.
+      onComplete: () => {
+        el.style.filter = "none";
+      },
       ...(immediate ? {} : { scrollTrigger: { trigger: el, start: "top 88%", once: true } }),
     });
     return () => {
