@@ -15,7 +15,7 @@ export const Route = createFileRoute("/contact")({
   head: () =>
     seo(
       "Contact & Feedback — NEXORA7",
-      "Questions, feedback or need assistance? Send a message to the NEXORA7 team or email nexora7official@gmail.com.",
+      "Questions, feedback or need assistance? Send a message to the NEXORA7 team or email nexora07official@gmail.com.",
     ),
   component: ContactPage,
 });

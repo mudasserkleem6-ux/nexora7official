@@ -10,7 +10,7 @@ export const brand = {
   name: "NEXORA7",
   tagline: "Next Level Aura",
   team: "The Nexorians",
-  email: "nexora7official@gmail.com",
+  email: "nexora07official@gmail.com",
   whatsapp: "https://whatsapp.com/channel/0029Vb70aYo8F2pErEPzxd3L",
   tiktok: "https://tiktok.com/@nexora7official",
   mark: markAsset.url,
@@ -378,7 +378,7 @@ export const helpArticles: HelpArticle[] = [
     section: "Contact Support",
     title: "Reaching the team",
     body: [
-      "Send a message from the Contact & Feedback page, or email nexora7official@gmail.com.",
+      "Send a message from the Contact & Feedback page, or email nexora07official@gmail.com.",
       "You can also follow NEXORA7 on its WhatsApp channel and on TikTok at @nexora7official.",
     ],
   },
