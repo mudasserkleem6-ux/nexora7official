@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules (NEXORA7 site)
+
+- All site copy and facts live in `src/content/site.ts`; pages read from it. Why: one place to keep product facts truthful and in sync.
+- Shared site pieces live in `src/components/site/`; pages in `src/routes/` compose them. Why: consistent spacing, motion and navigation.
+- Scroll motion goes through `Reveal` / `RevealText` (GSAP ScrollTrigger); never hide content with CSS unless those components reveal it. Why: content must stay visible without JS and with reduced motion.
+- three.js is loaded only through `HeroCore` (lazy, client-only). Why: it is browser-only and heavy.
+- Filters and search text live in URL search params with optional fields. Why: shareable, crawlable views.
+- Colours for WebGL are constants in `NexoraCore.tsx` mirroring tokens in `src/styles.css`; everything else uses semantic tokens. Why: WebGL cannot read CSS variables.
+- Contact messages are saved and emailed by `src/lib/contact.functions.ts`; validation rules live in `src/lib/contact.schema.ts` and are tested in `src/test/contact-schema.test.ts`.
+- Canonical and og:url come from the root route's origin loader; never hardcode a host.
