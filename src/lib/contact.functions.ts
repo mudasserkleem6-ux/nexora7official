@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { notifyOwner } from "@lovable.dev/email-js";
+import { brand } from "@/content/site";
 import { feedbackCategories, feedbackSchema } from "./contact.schema";
+import { sendViaGmail } from "./gmail.server";
 
 export const submitFeedback = createServerFn({ method: "POST" })
   .inputValidator((input) => feedbackSchema.parse(input))
@@ -26,13 +28,17 @@ export const submitFeedback = createServerFn({ method: "POST" })
     if (isBot) return { ok: true as const }; // stored, not emailed
 
     const categoryLabel = feedbackCategories.find((c) => c.value === category)?.label ?? category;
-    await notifyOwner(
-      {
-        subject: "New NEXORA7 feedback message",
-        text: `Name: ${fullName}\nEmail: ${email}\nCategory: ${categoryLabel}\nSubject: ${subject}\n\n${message}`,
-        replyTo: email,
-      },
-      { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `feedback-${id}` },
-    );
+    const notice = {
+      subject: "New NEXORA7 feedback message",
+      text: `Name: ${fullName}\nEmail: ${email}\nCategory: ${categoryLabel}\nSubject: ${subject}\n\n${message}`,
+    };
+    // Delivered to the NEXORA7 Gmail inbox; the owner notification is the fallback.
+    const delivered = await sendViaGmail({ to: brand.email, replyTo: email, ...notice });
+    if (!delivered) {
+      await notifyOwner(
+        { ...notice, replyTo: email },
+        { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `feedback-${id}` },
+      );
+    }
     return { ok: true as const };
   });

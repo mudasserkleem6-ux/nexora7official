@@ -37,6 +37,6 @@ use the editor.
 - three.js is loaded only through `HeroCore` (lazy, client-only). Why: it is browser-only and heavy.
 - Filters and search text live in URL search params with optional fields. Why: shareable, crawlable views.
 - Colours for WebGL are constants in `NexoraCore.tsx` mirroring tokens in `src/styles.css`; everything else uses semantic tokens. Why: WebGL cannot read CSS variables.
-- Contact messages are saved and emailed by `src/lib/contact.functions.ts`; validation rules live in `src/lib/contact.schema.ts` and are tested in `src/test/contact-schema.test.ts`.
+- Contact messages are saved by `src/lib/contact.functions.ts` and emailed to `brand.email` through the linked Gmail connection (`src/lib/gmail.server.ts`), with the owner notification as fallback; validation rules live in `src/lib/contact.schema.ts` and are tested in `src/test/contact-schema.test.ts`.
 - Canonical and og:url come from the root route's origin loader; never hardcode a host.
 - Heading font is a local `@font-face` in `src/styles.css` with `size-adjust`; resize headings there and body text via the `--text-*` tokens, not per-page classes. Why: one place controls type scale.
