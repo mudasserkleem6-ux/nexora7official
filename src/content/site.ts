@@ -10,6 +10,8 @@ export const brand = {
   name: "NEXORA7",
   tagline: "Next Level Aura",
   team: "The Nexorians",
+  /** The official public address. Canonical links, the sitemap and structured data all use it. */
+  url: "https://nexora7official.lovable.app",
   email: "nexora07official@gmail.com",
   whatsapp: "https://whatsapp.com/channel/0029Vb70aYo8F2pErEPzxd3L",
   tiktok: "https://tiktok.com/@nexora7official",
@@ -28,6 +30,19 @@ export const mainNav = [
   { to: "/downloads", label: "Downloads" },
   { to: "/about", label: "About" },
 ] as const;
+
+/** One line per page, used where pages link to each other. */
+export const pageNotes = {
+  "/features": { label: "NEXORA7 Features", note: "All ten features, grouped by family." },
+  "/announcements": { label: "Announcements", note: "Release news and version updates." },
+  "/downloads": { label: "NEXORA7 Downloads", note: "The PC version and the mobile version." },
+  "/about": { label: "About The Nexorians", note: "The story, mission and team behind NEXORA7." },
+  "/help": { label: "Help Center", note: "User guide and common questions." },
+  "/contact": { label: "Contact & Feedback", note: "Send the team a message." },
+  "/legal": { label: "Legal", note: "Terms of Use and Privacy Policy." },
+} as const;
+
+export type PagePath = keyof typeof pageNotes;
 
 export const moreNav = [
   { to: "/help", label: "Help Center", note: "Guides and common questions" },

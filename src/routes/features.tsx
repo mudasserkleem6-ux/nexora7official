@@ -7,14 +7,15 @@ import { Reveal } from "@/components/site/Reveal";
 import { Tilt } from "@/components/site/Tilt";
 import { container } from "@/components/site/ui";
 import { featureCategories, features } from "@/content/site";
+import { Related } from "@/components/site/Related";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/features")({
   validateSearch: z.object({ category: z.string().optional() }),
   head: () =>
     seo(
-      "Features — NEXORA7",
-      "All ten NEXORA7 features: World News, Sports News, Weather Updates, AI Tools, Searching, Platforms, Games, Offline Mode, Islam-07 and Nexus Arena.",
+      "NEXORA7 Features — All Ten Tools in One Platform",
+      "Explore all ten NEXORA7 features: World News, Sports News, Weather Updates, AI Tools, Searching, Platforms, Games, Offline Mode, Islam-07 and Nexus Arena.",
     ),
   component: FeaturesPage,
 });
@@ -32,7 +33,7 @@ function FeaturesPage() {
       <PageHero
         index="02"
         label="Features"
-        title={["Everything essential,", "in one interface."]}
+        title={["NEXORA7 features,", "in one interface."]}
         lede="Ten capabilities, organized into four families. Every feature listed here is working in NEXORA7 v7.0."
       />
 
@@ -122,6 +123,7 @@ function FeaturesPage() {
           </Link>
         </div>
       </section>
+      <Related paths={["/downloads", "/announcements", "/help"]} />
     </>
   );
 }

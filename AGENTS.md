@@ -38,5 +38,7 @@ use the editor.
 - Filters and search text live in URL search params with optional fields. Why: shareable, crawlable views.
 - Colours for WebGL are constants in `NexoraCore.tsx` mirroring tokens in `src/styles.css`; everything else uses semantic tokens. Why: WebGL cannot read CSS variables.
 - Contact messages are saved by `src/lib/contact.functions.ts` and emailed to `brand.email` through the linked Gmail connection (`src/lib/gmail.server.ts`), with the owner notification as fallback; validation rules live in `src/lib/contact.schema.ts` and are tested in `src/test/contact-schema.test.ts`.
-- Canonical and og:url come from the root route's origin loader; never hardcode a host.
+- Canonical, og:url, the sitemap, robots.txt and JSON-LD all build URLs from `brand.url` in `src/content/site.ts`; never read the request host. Why: one preferred domain, even when a preview host serves the page.
+- Share images go through `seo(title, description, image)` on leaf routes only, as a 1200x630 rendition of a picture that page shows.
+- An inner page ends with `<Related paths={[...]} />`; a `SectionLabel` that is a section's only heading takes `as="h2"`. Why: internal links and a heading outline with no skipped level.
 - Heading font is a local `@font-face` in `src/styles.css` with `size-adjust`; resize headings there and body text via the `--text-*` tokens, not per-page classes. Why: one place controls type scale.

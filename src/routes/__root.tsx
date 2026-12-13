@@ -13,7 +13,6 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { getRequestOrigin } from "../lib/origin.functions";
 import { brand } from "../content/site";
 import { Header } from "../components/site/Header";
 import { Footer } from "../components/site/Footer";
@@ -87,13 +86,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 const siteTitle = `${brand.name} — ${brand.tagline}`;
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  // The public origin feeds canonical and og:url; it never changes during a visit.
-  loader: async () => ({ origin: await getRequestOrigin() }),
-  staleTime: Infinity,
-  head: ({ loaderData, matches }) => {
-    const origin = loaderData?.origin;
+  head: ({ matches }) => {
+    // Canonical and og:url always name the official address, whichever host served the page.
+    const origin = brand.url;
     const path = matches[matches.length - 1]?.pathname.replace(/(.)\/$/, "$1") ?? "/";
-    const url = origin ? `${origin}${path}` : undefined;
+    const url = `${origin}${path}`;
     return {
       // Each content route sets its own title and description. Never add og:image here.
       meta: [
@@ -108,29 +105,48 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { property: "og:description", content: brand.description },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
-        ...(url ? [{ property: "og:url", content: url }] : []),
+        { property: "og:locale", content: "en_US" },
+        { property: "og:url", content: url },
       ],
       links: [
         { rel: "stylesheet", href: appCss },
-        { rel: "icon", type: "image/png", href: "/favicon.png" },
+        { rel: "icon", type: "image/png", sizes: "192x192", href: "/favicon.png" },
+        { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
         {
           rel: "stylesheet",
           href: "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap",
         },
-        ...(url ? [{ rel: "canonical", href: url }] : []),
+        { rel: "canonical", href: url },
       ],
       scripts: [
         {
           type: "application/ld+json",
           children: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Organization",
+            "@type": "WebSite",
+            "@id": `${origin}/#website`,
             name: brand.name,
+            alternateName: ["NEXORA7 Official", "Nexora7"],
+            url: `${origin}/`,
+            description: brand.description,
+            inLanguage: "en",
+            publisher: { "@id": `${origin}/#organization` },
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "@id": `${origin}/#organization`,
+            name: brand.name,
+            alternateName: brand.team,
             slogan: brand.tagline,
             email: brand.email,
-            ...(origin ? { url: origin } : {}),
+            url: `${origin}/`,
+            logo: { "@type": "ImageObject", url: `${origin}${brand.mark}`, width: 320, height: 320 },
             sameAs: [brand.whatsapp, brand.tiktok],
             founder: [
               { "@type": "Person", name: "Muhammad Mudasser Kleem" },

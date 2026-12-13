@@ -5,6 +5,7 @@ import { z } from "zod";
 import { PageHero } from "@/components/site/PageHero";
 import { btnPrimary, container } from "@/components/site/ui";
 import { brand, helpArticles, helpSections } from "@/content/site";
+import { Related } from "@/components/site/Related";
 import { seo } from "@/lib/seo";
 
 const faq = helpArticles.filter((a) => a.section === "Common Questions");
@@ -13,8 +14,8 @@ export const Route = createFileRoute("/help")({
   validateSearch: z.object({ q: z.string().optional() }),
   head: () => ({
     ...seo(
-      "Help Center — NEXORA7 user guide and FAQ",
-      "The NEXORA7 user guide: getting started, navigation, installation, common questions, troubleshooting and how to contact support.",
+      "NEXORA7 Help Center — User Guide and FAQ",
+      "The NEXORA7 Help Center: getting started, installing the PC version, OS Edition or Web Edition, common questions, troubleshooting and contacting support.",
     ),
     scripts: [
       {
@@ -161,6 +162,7 @@ function HelpPage() {
           </div>
         </div>
       </section>
+      <Related paths={["/downloads", "/features", "/contact"]} />
     </>
   );
 }

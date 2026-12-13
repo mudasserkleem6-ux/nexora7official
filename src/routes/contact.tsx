@@ -9,13 +9,14 @@ import { btnGhost, btnPrimary, container } from "@/components/site/ui";
 import { brand } from "@/content/site";
 import { submitFeedback } from "@/lib/contact.functions";
 import { feedbackCategories, feedbackSchema } from "@/lib/contact.schema";
+import { Related } from "@/components/site/Related";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
   head: () =>
     seo(
-      "Contact & Feedback — NEXORA7",
-      "Questions, feedback or need assistance? Send a message to the NEXORA7 team or email nexora07official@gmail.com.",
+      "Contact NEXORA7 — Feedback and Support",
+      "Questions, feedback or need help with NEXORA7? Send a message to The Nexorians or email nexora07official@gmail.com.",
     ),
   component: ContactPage,
 });
@@ -98,7 +99,7 @@ function ContactPage() {
       <PageHero
         index="07"
         label="Contact & Feedback"
-        title={["Tell us what", "you think."]}
+        title={["Contact the", "NEXORA7 team."]}
         lede="Have questions, feedback or need assistance? Send us a message and we'll get back to you."
       />
 
@@ -240,6 +241,7 @@ function ContactPage() {
           </Reveal>
         </div>
       </section>
+      <Related paths={["/help", "/about", "/legal"]} />
     </>
   );
 }

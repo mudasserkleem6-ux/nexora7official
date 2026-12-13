@@ -3,12 +3,13 @@ import type { ReactNode } from "react";
 import { PageHero } from "@/components/site/PageHero";
 import { container } from "@/components/site/ui";
 import { brand, terms } from "@/content/site";
+import { Related } from "@/components/site/Related";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/legal")({
   head: () =>
     seo(
-      "Legal — NEXORA7 Terms of Use and Privacy Policy",
+      "NEXORA7 Legal — Terms of Use and Privacy Policy",
       "The NEXORA7 Terms of Use and the Privacy Policy for this website, including what the contact form collects and how it is used.",
     ),
   component: LegalPage,
@@ -141,6 +142,7 @@ function LegalPage() {
           </section>
         </div>
       </div>
+      <Related paths={["/contact", "/help", "/about"]} />
     </>
   );
 }

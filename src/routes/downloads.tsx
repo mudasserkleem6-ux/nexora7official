@@ -6,13 +6,14 @@ import { Reveal } from "@/components/site/Reveal";
 import { Tilt } from "@/components/site/Tilt";
 import { btnDisabled, btnPrimary, container } from "@/components/site/ui";
 import { brand, pcDownload } from "@/content/site";
+import { Related } from "@/components/site/Related";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/downloads")({
   head: () => ({
     ...seo(
-      "Downloads — NEXORA7 v7.0 for PC and Mobile",
-      "Download NEXORA7 v7.0 for PC (109.5 MB RAR archive with Windows installers). The mobile edition is in development. Official launch: 1 January 2027.",
+      "NEXORA7 Downloads — PC Version and Mobile Version",
+      "Download the NEXORA7 PC version: v7.0, 109.5 MB, with Windows installers. The NEXORA7 mobile version is in development. Official launch: 1 January 2027.",
     ),
     scripts: [
       {
@@ -52,7 +53,7 @@ function LaptopPreview() {
         <div aria-hidden className="nebula absolute inset-0" />
         <img
           src={brand.mark}
-          alt="NEXORA7 mark shown on a laptop outline"
+          alt="NEXORA7 logo on a laptop outline, representing the PC version"
           width={256}
           height={256}
           className="absolute left-1/2 top-1/2 size-28 -translate-x-1/2 -translate-y-1/2"
@@ -71,7 +72,7 @@ function PhonePreview() {
         <span aria-hidden className="absolute left-1/2 top-3 h-1 w-10 -translate-x-1/2 rounded-full bg-border" />
         <img
           src={brand.mark}
-          alt="NEXORA7 mark shown on a phone outline"
+          alt="NEXORA7 logo on a phone outline, representing the mobile version in development"
           width={256}
           height={256}
           loading="lazy"
@@ -89,7 +90,7 @@ function DownloadsPage() {
       <PageHero
         index="04"
         label="Downloads"
-        title={["Bring NEXORA7", "to your device."]}
+        title={["Download NEXORA7", "for PC and mobile."]}
         lede={`NEXORA7 ${brand.version} officially launches on ${brand.launchLabel}. The PC edition can be downloaded below; the mobile edition is still being built.`}
       />
 
@@ -103,7 +104,7 @@ function DownloadsPage() {
           <Reveal delay={0.1}>
             <p className="label-mono text-primary">PC version</p>
             <h2 id="pc-title" className="display mt-4 text-[clamp(2.5rem,6vw,4.5rem)]">
-              NEXORA7 PC edition
+              NEXORA7 PC version
             </h2>
             <dl className="mt-8 border-b border-border">
               <Spec term="Current version">Nexora7 {brand.version}</Spec>
@@ -166,7 +167,7 @@ function DownloadsPage() {
           <Reveal delay={0.1}>
             <p className="label-mono text-muted-foreground">Mobile version</p>
             <h2 id="mobile-title" className="display mt-4 text-[clamp(2.5rem,6vw,4.5rem)]">
-              NEXORA7 Mobile edition
+              NEXORA7 Mobile version
             </h2>
             <dl className="mt-8 border-b border-border">
               <Spec term="Current version">Nexora7 {brand.version}, not released yet</Spec>
@@ -187,6 +188,7 @@ function DownloadsPage() {
           </Reveal>
         </div>
       </section>
+      <Related paths={["/features", "/help", "/announcements"]} />
     </>
   );
 }

@@ -8,13 +8,15 @@ import { Reveal, RevealText } from "@/components/site/Reveal";
 import { btnGhost, btnPrimary, container, sectionY } from "@/components/site/ui";
 import { announcements, brand, features, formatDate, pcDownload, team, vision } from "@/content/site";
 import { seo } from "@/lib/seo";
+import shareImage from "@/assets/share-home.jpg.asset.json";
 
-// The home route ships no og:image, so hosting can inject the project's social preview.
+// The share image is a 1200x630 capture of this page's own opening screen.
 export const Route = createFileRoute("/")({
   head: () =>
     seo(
-      "NEXORA7 — Next Level Aura",
-      "NEXORA7 is the all-in-one digital command center by The Nexorians. Search, news, sports, weather, AI tools, platforms and games in one place. v7.0 launches 1 January 2027.",
+      "NEXORA7 Official — Digital Platform by The Nexorians",
+      "The official NEXORA7 digital platform by The Nexorians: search, news, sports, weather, AI tools and games in one place. v7.0 launches 1 January 2027.",
+      { path: shareImage.url, alt: "The NEXORA7 3D core above the NEXORA7 name, with the tagline Next Level Aura" },
     ),
   component: Index,
 });
@@ -95,7 +97,7 @@ function Index() {
 
       <section className="border-t border-border">
         <div className={`${container} ${sectionY}`}>
-          <SectionLabel index="02">Platform highlights</SectionLabel>
+          <SectionLabel as="h2" index="02">Platform highlights</SectionLabel>
           <ol className="mt-12 grid gap-x-16 md:grid-cols-2">
             {vision.map((item, i) => (
               <Reveal as="li" key={item.title} delay={(i % 2) * 0.08} className="border-t border-border py-8">
@@ -168,7 +170,7 @@ function Index() {
 
       <section className="border-t border-border">
         <div className={`${container} ${sectionY}`}>
-          <SectionLabel index="05">Download</SectionLabel>
+          <SectionLabel as="h2" index="05">Download</SectionLabel>
           <div className="mt-12 grid md:grid-cols-2">
             <Reveal className="border-t border-border py-10 md:pr-12">
               <p className="label-mono text-muted-foreground">PC version</p>
@@ -194,7 +196,7 @@ function Index() {
 
       <section className="border-t border-border">
         <div className={`${container} ${sectionY}`}>
-          <SectionLabel index="06">Meet the Nexorians</SectionLabel>
+          <SectionLabel as="h2" index="06">Meet the Nexorians</SectionLabel>
           <ul className="mt-12">
             {team.map((person, i) => (
               <Reveal as="li" key={person.name} delay={i * 0.08}>

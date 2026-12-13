@@ -6,14 +6,17 @@ import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { container } from "@/components/site/ui";
 import { announcementCategories, announcements, formatDate, type Announcement } from "@/content/site";
+import { Related } from "@/components/site/Related";
 import { seo } from "@/lib/seo";
+import shareImage from "@/assets/share-announcements.jpg.asset.json";
 
 export const Route = createFileRoute("/announcements")({
   validateSearch: z.object({ q: z.string().optional(), category: z.string().optional() }),
   head: () =>
     seo(
-      "Announcements — NEXORA7",
-      "The NEXORA7 announcement center: release announcements, version updates and development news from The Nexorians.",
+      "NEXORA7 Announcements — Release News and Updates",
+      "Official NEXORA7 announcements from The Nexorians: the v7.0 release date, version updates, the official demo video and development news.",
+      { path: shareImage.url, alt: "Still from the NEXORA7 v7.0 release date announcement video" },
     ),
   component: AnnouncementsPage,
 });
@@ -121,7 +124,7 @@ function AnnouncementsPage() {
       <PageHero
         index="03"
         label="Announcements"
-        title={["News from", "the Nexorians."]}
+        title={["NEXORA7 news from", "The Nexorians."]}
         lede="Release announcements, version updates and development news for NEXORA7. Never miss an important announcement."
       />
 
@@ -240,6 +243,7 @@ function AnnouncementsPage() {
           )}
         </div>
       </section>
+      <Related paths={["/downloads", "/features", "/about"]} />
     </>
   );
 }

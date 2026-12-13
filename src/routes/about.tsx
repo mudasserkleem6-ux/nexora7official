@@ -4,13 +4,14 @@ import { Reveal, RevealText } from "@/components/site/Reveal";
 import { Tilt } from "@/components/site/Tilt";
 import { btnGhost, container, sectionY } from "@/components/site/ui";
 import { brand, team, vision } from "@/content/site";
+import { Related } from "@/components/site/Related";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
   head: () =>
     seo(
-      "About — The story behind NEXORA7",
-      "The story, vision and mission of NEXORA7, the meaning of the name, and the two Nexorians who build it: Muhammad Mudasser Kleem and Muhammad Hamza Najam.",
+      "About NEXORA7 — The Story of The Nexorians",
+      "The story, vision and mission of NEXORA7, the meaning of the name, and The Nexorians who build it: Muhammad Mudasser Kleem and Muhammad Hamza Najam.",
     ),
   component: AboutPage,
 });
@@ -21,7 +22,7 @@ function AboutPage() {
       <PageHero
         index="05"
         label="About"
-        title={["Built by two.", "Made for everyone."]}
+        title={["NEXORA7, built by two.", "Made for everyone."]}
         lede="NEXORA7 is your all-in-one digital command center, created by Hamza and Mudasser, The Nexorians."
       />
 
@@ -45,7 +46,7 @@ function AboutPage() {
 
       <section className="border-t border-border">
         <div className={`${container} ${sectionY} grid gap-12 lg:grid-cols-[1fr_2fr]`}>
-          <SectionLabel index="02">Mission</SectionLabel>
+          <SectionLabel as="h2" index="02">Mission</SectionLabel>
           <Reveal>
             <p className="display max-w-3xl text-[clamp(1.75rem,3.6vw,3rem)] leading-[0.8]">
               We built NEXORA7 to simplify your digital life. No more juggling between tabs, apps or websites. Everything
@@ -58,7 +59,7 @@ function AboutPage() {
 
       <section className="border-t border-border">
         <div className={`${container} ${sectionY}`}>
-          <SectionLabel index="03">Vision of the Nexorians</SectionLabel>
+          <SectionLabel as="h2" index="03">Vision of the Nexorians</SectionLabel>
           <ol className="mt-12 grid gap-x-16 md:grid-cols-2">
             {vision.map((item, i) => (
               <Reveal as="li" key={item.title} delay={(i % 2) * 0.08} className="border-t border-border py-8">
@@ -74,7 +75,7 @@ function AboutPage() {
       <section className="relative isolate overflow-hidden border-t border-border">
         <div aria-hidden className="nebula absolute inset-0 -z-10 opacity-60" />
         <div className={`${container} ${sectionY}`}>
-          <SectionLabel index="04">The meaning behind NEXORA7</SectionLabel>
+          <SectionLabel as="h2" index="04">The meaning behind NEXORA7</SectionLabel>
           <div className="mt-12 grid gap-12 md:grid-cols-2">
             <Reveal className="border-t border-border pt-8">
               <p className="display text-[clamp(3.5rem,9vw,7rem)] leading-none">NEXORA</p>
@@ -97,7 +98,7 @@ function AboutPage() {
 
       <section className="border-t border-border">
         <div className={`${container} ${sectionY}`}>
-          <SectionLabel index="05">Meet the Nexorians</SectionLabel>
+          <SectionLabel as="h2" index="05">Meet the Nexorians</SectionLabel>
           <div className="mt-12 grid gap-8 md:grid-cols-2">
             {team.map((person, i) => (
               <Reveal key={person.name} delay={i * 0.1}>
@@ -124,6 +125,7 @@ function AboutPage() {
           </div>
         </div>
       </section>
+      <Related paths={["/features", "/downloads", "/contact"]} />
     </>
   );
 }

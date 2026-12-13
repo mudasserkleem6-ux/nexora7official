@@ -40,12 +40,13 @@ export function PageHero({
   );
 }
 
-export function SectionLabel({ index, children }: { index: string; children: ReactNode }) {
+/** Pass as="h2" when the label is the section's only heading, so the outline never skips a level. */
+export function SectionLabel({ index, children, as: Tag = "p" }: { index: string; children: ReactNode; as?: "p" | "h2" }) {
   return (
-    <p className="label-mono flex items-center self-start gap-4 text-muted-foreground">
+    <Tag className="label-mono flex items-center self-start gap-4 text-muted-foreground">
       <span className="text-primary">{index}</span>
       <span aria-hidden className="h-px w-10 bg-border" />
       {children}
-    </p>
+    </Tag>
   );
 }
