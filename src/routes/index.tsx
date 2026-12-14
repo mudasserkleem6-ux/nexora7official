@@ -6,7 +6,7 @@ import { HeroCore } from "@/components/site/HeroCore";
 import { SectionLabel } from "@/components/site/PageHero";
 import { Reveal, RevealText } from "@/components/site/Reveal";
 import { btnGhost, btnPrimary, container, sectionY } from "@/components/site/ui";
-import { announcements, brand, features, formatDate, pcDownload, team, vision } from "@/content/site";
+import { announcements, brand, features, formatDate, overview, pcDownload, team, vision } from "@/content/site";
 import { seo } from "@/lib/seo";
 import shareImage from "@/assets/share-home.jpg.asset.json";
 
@@ -86,6 +86,18 @@ function Index() {
                 </p>
               </Reveal>
             </div>
+            <dl className="mt-12">
+              {overview.map((item, i) => (
+                <Reveal
+                  key={item.term}
+                  delay={i * 0.08}
+                  className="grid gap-2 border-t border-border py-6 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8"
+                >
+                  <dt className="label-mono pt-1 text-foreground">{item.term}</dt>
+                  <dd className="leading-relaxed text-muted-foreground">{item.body}</dd>
+                </Reveal>
+              ))}
+            </dl>
             <Reveal className="mt-10">
               <Link to="/about" className="link-line inline-flex items-center gap-2 pb-1 text-sm text-foreground">
                 Read our story <ArrowUpRight className="size-4" />

@@ -24,6 +24,22 @@
   src: url("../node_modules/@fontsource-variable/orbitron/files/orbitron-latin-wght-normal.woff2") format("woff2");
 }
 
+/* Body and label fonts, served from this site so no other server delays the first paint. */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2");
+}
+
 /* Body text scale, one step larger than Tailwind's defaults. */
 @theme {
   --text-xs: 0.8125rem;
@@ -218,9 +234,16 @@
     transform: translateY(72px) scale(0.94);
     filter: blur(12px);
   }
-  .js .reveal-line > span {
+  .js .reveal-line-wait > span {
     opacity: 0;
     transform: translateY(120%) rotate(8deg);
+  }
+  /* Content on screen at load plays the same motion in CSS, so it never waits for scripts. */
+  .reveal-now {
+    animation: reveal-in 1.4s var(--ease-out-expo) backwards;
+  }
+  .reveal-line-now > span {
+    animation: line-in 1.5s var(--ease-out-expo) backwards;
   }
   .page-enter {
     animation: page-in 1s var(--ease-out-expo) backwards;
@@ -240,6 +263,19 @@
   transform-origin: 0 100%;
 }
 
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(72px) scale(0.94);
+    filter: blur(12px);
+  }
+}
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateY(120%) rotate(8deg);
+  }
+}
 @keyframes page-in {
   from {
     opacity: 0;

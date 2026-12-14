@@ -12,6 +12,8 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import bodyFont from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+import headingFont from "@fontsource-variable/orbitron/files/orbitron-latin-wght-normal.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { brand } from "../content/site";
 import { Header } from "../components/site/Header";
@@ -100,6 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { name: "description", content: brand.description },
         { name: "author", content: "Mudasser Kleem & Hamza Najam · The Nexorians" },
         { name: "theme-color", content: "#0b0a12" },
+        { name: "robots", content: "index, follow, max-image-preview:large" },
         { property: "og:site_name", content: brand.name },
         { property: "og:title", content: siteTitle },
         { property: "og:description", content: brand.description },
@@ -112,12 +115,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { rel: "stylesheet", href: appCss },
         { rel: "icon", type: "image/png", sizes: "192x192", href: "/favicon.png" },
         { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap",
-        },
+        // Fonts are local files (see @font-face in styles.css); the two used in the opening screen load early.
+        { rel: "preload", as: "font", type: "font/woff2", href: bodyFont, crossOrigin: "anonymous" },
+        { rel: "preload", as: "font", type: "font/woff2", href: headingFont, crossOrigin: "anonymous" },
         { rel: "canonical", href: url },
       ],
       scripts: [
@@ -171,7 +171,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         <noscript>
-          <style>{".reveal,.reveal-line>span{opacity:1!important;transform:none!important}.loader{display:none}"}</style>
+          <style>{".reveal,.reveal-line>span{opacity:1!important;transform:none!important;filter:none!important}.loader{display:none}"}</style>
         </noscript>
         <div className="loader" aria-hidden>
           <div className="flex flex-col items-center gap-5">

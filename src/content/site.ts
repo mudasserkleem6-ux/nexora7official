@@ -1,4 +1,5 @@
 import markAsset from "@/assets/nexora-mark-clear.webp.asset.json";
+import markSmallAsset from "@/assets/nexora-mark-96.webp.asset.json";
 import releaseVideo from "@/assets/announce-release.mp4.asset.json";
 import releasePoster from "@/assets/announce-release-poster.webp.asset.json";
 import demoVideo from "@/assets/announce-demo.mp4.asset.json";
@@ -16,6 +17,8 @@ export const brand = {
   whatsapp: "https://whatsapp.com/channel/0029Vb70aYo8F2pErEPzxd3L",
   tiktok: "https://tiktok.com/@nexora7official",
   mark: markAsset.url,
+  /** 96px copy of the mark for the header and footer, where it shows at 32px. */
+  markSmall: markSmallAsset.url,
   version: "v7.0",
   launchDate: "2027-01-01",
   launchLabel: "1 January 2027",
@@ -252,6 +255,26 @@ export const team = [
     initials: "HN",
     role: "Back-end Developer & Big Data Expert",
     line: "Building robust systems and optimizing data architecture.",
+  },
+] as const;
+
+/** Plain answers to "what is it, what can I do, where does it run", built only from confirmed facts. */
+export const overview = [
+  {
+    term: "What it is",
+    body: "NEXORA7 is a digital platform that gathers the tools people open every day into a single app, made by The Nexorians. Instead of a separate app for each task, you open one.",
+  },
+  {
+    term: "What you can do",
+    body: "Read world news and sports news, check the weather, use AI tools and search, play games, meet other users in Nexus Arena, follow prayer times and read the Quran in Islam-07, and keep going without a connection in Offline Mode.",
+  },
+  {
+    term: "Where it runs",
+    body: "NEXORA7 v7.0 launches on 1 January 2027 for Windows PC. One download holds two installers: the OS Edition, where every feature works, and the lighter Web Edition. A mobile version is in development.",
+  },
+  {
+    term: "Why use it",
+    body: "Fewer apps to install and fewer tabs to switch between: your news, tools and games share one interface.",
   },
 ] as const;
 

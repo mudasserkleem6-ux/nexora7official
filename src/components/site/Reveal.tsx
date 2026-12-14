@@ -1,9 +1,19 @@
-import { createElement, useEffect, useRef, type ReactNode } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { createElement, useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+type Gsap = typeof import("gsap").gsap;
+let gsapReady: Promise<Gsap> | undefined;
+
+/** GSAP is fetched once, after the page is interactive, instead of shipping in the first script. */
+function loadGsap() {
+  gsapReady ??= Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([core, st]) => {
+    core.gsap.registerPlugin(st.ScrollTrigger);
+    return core.gsap;
+  });
+  return gsapReady;
 }
 
 type RevealProps = {
@@ -11,7 +21,7 @@ type RevealProps = {
   className?: string;
   delay?: number;
   as?: "div" | "li" | "section" | "article" | "p";
-  /** Play on load instead of waiting for scroll; for content already on screen. */
+  /** Play on load instead of waiting for scroll; for content already on screen. Runs in CSS, so it never waits for scripts. */
   immediate?: boolean;
 };
 
@@ -21,28 +31,47 @@ export function Reveal({ children, className, delay = 0, as = "div", immediate =
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const tween = gsap.to(el, {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      filter: "blur(0px)",
-      duration: 1.4,
-      delay,
-      ease: "expo.out",
-      // Inline "none" beats the hidden-state CSS; clearing the prop would bring the blur back.
-      onComplete: () => {
+    if (immediate || !el || prefersReducedMotion()) return;
+    let cancelled = false;
+    let tween: gsap.core.Tween | undefined;
+    loadGsap()
+      .then((gsap) => {
+        if (cancelled) return;
+        tween = gsap.to(el, {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          filter: "blur(0px)",
+          duration: 1.4,
+          delay,
+          ease: "expo.out",
+          // Inline "none" beats the hidden-state CSS; clearing the prop would bring the blur back.
+          onComplete: () => {
+            el.style.filter = "none";
+          },
+          scrollTrigger: { trigger: el, start: "top 88%", once: true },
+        });
+      })
+      .catch(() => {
+        // The motion script failed to load: show the content as it is.
+        el.style.opacity = "1";
+        el.style.transform = "none";
         el.style.filter = "none";
-      },
-      ...(immediate ? {} : { scrollTrigger: { trigger: el, start: "top 88%", once: true } }),
-    });
+      });
     return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
+      cancelled = true;
+      tween?.scrollTrigger?.kill();
+      tween?.kill();
     };
   }, [delay, immediate]);
 
+  if (immediate) {
+    return createElement(
+      as,
+      { className: `reveal-now ${className ?? ""}`, style: { animationDelay: `${delay}s` } satisfies CSSProperties },
+      children,
+    );
+  }
   return createElement(as, { ref, className: `reveal ${className ?? ""}` }, children);
 }
 
@@ -54,27 +83,42 @@ type RevealTextProps = {
   immediate?: boolean;
 };
 
+const LINE_STAGGER = 0.16;
+
 /** Headline whose lines swing up from behind a mask, one after another. */
 export function RevealText({ lines, className, as = "h2", delay = 0, immediate = false }: RevealTextProps) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const tween = gsap.to(el.querySelectorAll(".reveal-line > span"), {
-      y: 0,
-      rotation: 0,
-      opacity: 1,
-      duration: 1.5,
-      delay,
-      stagger: 0.16,
-      ease: "expo.out",
-      ...(immediate ? {} : { scrollTrigger: { trigger: el, start: "top 92%", once: true } }),
-    });
+    if (immediate || !el || prefersReducedMotion()) return;
+    const spans = el.querySelectorAll<HTMLElement>(".reveal-line > span");
+    let cancelled = false;
+    let tween: gsap.core.Tween | undefined;
+    loadGsap()
+      .then((gsap) => {
+        if (cancelled) return;
+        tween = gsap.to(spans, {
+          y: 0,
+          rotation: 0,
+          opacity: 1,
+          duration: 1.5,
+          delay,
+          stagger: LINE_STAGGER,
+          ease: "expo.out",
+          scrollTrigger: { trigger: el, start: "top 92%", once: true },
+        });
+      })
+      .catch(() => {
+        spans.forEach((span) => {
+          span.style.opacity = "1";
+          span.style.transform = "none";
+        });
+      });
     return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
+      cancelled = true;
+      tween?.scrollTrigger?.kill();
+      tween?.kill();
     };
   }, [delay, immediate]);
 
@@ -82,8 +126,8 @@ export function RevealText({ lines, className, as = "h2", delay = 0, immediate =
     as,
     { ref, className },
     lines.map((line, i) => (
-      <span key={i} className="reveal-line">
-        <span>{line}</span>
+      <span key={i} className={`reveal-line ${immediate ? "reveal-line-now" : "reveal-line-wait"}`}>
+        <span style={immediate ? { animationDelay: `${delay + i * LINE_STAGGER}s` } : undefined}>{line}</span>
       </span>
     )),
   );

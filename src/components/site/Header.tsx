@@ -1,19 +1,16 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { brand, mainNav, moreNav } from "@/content/site";
 import { container } from "./ui";
+
+// The dropdown library is only needed on wide screens, so it loads on its own after the page is idle.
+const MoreMenu = lazy(() => import("./MoreMenu"));
 
 export function Wordmark() {
   return (
     <span className="flex items-center gap-2.5">
-      <img src={brand.mark} alt="" width={64} height={64} className="size-8" />
+      <img src={brand.markSmall} alt="" width={96} height={96} decoding="async" className="size-8" />
       <span className="text-[0.95rem] font-semibold tracking-[0.22em] text-foreground">
         NEXORA<span className="text-primary">7</span>
       </span>
@@ -35,6 +32,28 @@ export function Header() {
   }, []);
 
   useEffect(() => setOpen(false), [pathname]);
+
+  // "idle": plain button; "ready": menu loaded; "open": the visitor clicked before it had loaded.
+  const [more, setMore] = useState<"idle" | "ready" | "open">("idle");
+  useEffect(() => {
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
+    const id = setTimeout(() => setMore((m) => (m === "idle" ? "ready" : m)), 1200);
+    return () => clearTimeout(id);
+  }, []);
+  const moreButton = (
+    <button
+      type="button"
+      aria-haspopup="menu"
+      aria-expanded={false}
+      onClick={() => setMore("open")}
+      className={`group flex items-center gap-1.5 py-2 text-sm transition-colors duration-300 hover:text-foreground ${
+        moreActive ? "text-foreground" : "text-muted-foreground"
+      }`}
+    >
+      More
+      <ChevronDown className="size-3.5" />
+    </button>
+  );
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -68,26 +87,13 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            <DropdownMenu modal={false}>
-              <DropdownMenuTrigger
-                className={`group flex items-center gap-1.5 py-2 text-sm transition-colors duration-300 hover:text-foreground ${
-                  moreActive ? "text-foreground" : "text-muted-foreground"
-                }`}
-              >
-                More
-                <ChevronDown className="size-3.5 transition-transform duration-300 group-data-[state=open]:rotate-180" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" sideOffset={14} className="w-72 rounded-sm border-border bg-card p-1.5">
-                {moreNav.map((item) => (
-                  <DropdownMenuItem key={item.to} asChild className="cursor-pointer rounded-sm px-3 py-2.5 focus:bg-muted">
-                    <Link to={item.to} className="flex flex-col items-start gap-0.5">
-                      <span className="text-sm text-foreground">{item.label}</span>
-                      <span className="text-xs text-muted-foreground">{item.note}</span>
-                    </Link>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+            {more === "idle" ? (
+              moreButton
+            ) : (
+              <Suspense fallback={moreButton}>
+                <MoreMenu active={moreActive} defaultOpen={more === "open"} />
+              </Suspense>
+            )}
           </nav>
 
           <div className="flex items-center gap-3">
