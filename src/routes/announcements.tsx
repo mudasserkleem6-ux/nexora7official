@@ -1,17 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Search, Share2 } from "lucide-react";
 import { useState } from "react";
-import { z } from "zod";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { container } from "@/components/site/ui";
 import { announcementCategories, announcements, formatDate, type Announcement } from "@/content/site";
 import { Related } from "@/components/site/Related";
 import { seo } from "@/lib/seo";
+import { textParams } from "@/lib/search-params";
 import shareImage from "@/assets/share-announcements.jpg.asset.json";
 
 export const Route = createFileRoute("/announcements")({
-  validateSearch: z.object({ q: z.string().optional(), category: z.string().optional() }),
+  validateSearch: textParams("q", "category"),
   head: () =>
     seo(
       "NEXORA7 Announcements — Release News and Updates",

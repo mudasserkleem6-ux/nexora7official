@@ -1,17 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useState } from "react";
-import { z } from "zod";
 import { PageHero } from "@/components/site/PageHero";
 import { btnPrimary, container } from "@/components/site/ui";
 import { brand, helpArticles, helpSections } from "@/content/site";
 import { Related } from "@/components/site/Related";
 import { seo } from "@/lib/seo";
+import { textParams } from "@/lib/search-params";
 
 const faq = helpArticles.filter((a) => a.section === "Common Questions");
 
 export const Route = createFileRoute("/help")({
-  validateSearch: z.object({ q: z.string().optional() }),
+  validateSearch: textParams("q"),
   head: () => ({
     ...seo(
       "NEXORA7 Help Center — User Guide and FAQ",

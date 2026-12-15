@@ -9,11 +9,11 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import bodyFont from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
-import headingFont from "@fontsource-variable/orbitron/files/orbitron-latin-wght-normal.woff2?url";
+import bodyFont from "../assets/fonts/geist-latin-wght-normal.woff2?url";
+import headingFont from "../assets/fonts/orbitron-latin-wght-normal.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { brand } from "../content/site";
 import { Header } from "../components/site/Header";
@@ -189,6 +189,11 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useLocation({ select: (location) => location.pathname });
+  // The first page sits behind the loading curtain, so its fade-in would be drawn unseen;
+  // only pages reached by navigating play it.
+  const firstPath = useRef(pathname);
+  const navigated = useRef(false);
+  if (pathname !== firstPath.current) navigated.current = true;
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -202,7 +207,7 @@ function RootComponent() {
       <Cursor />
       <Header />
       {/* Keyed by path so each page fades in; nested routes render in the Outlet. */}
-      <main id="main" key={pathname} className="page-enter">
+      <main id="main" key={pathname} className={navigated.current ? "page-enter" : undefined}>
         <Outlet />
       </main>
       <Footer />

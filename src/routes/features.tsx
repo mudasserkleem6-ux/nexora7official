@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { z } from "zod";
 import { FeatureGlyph } from "@/components/site/FeatureGlyph";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
@@ -9,9 +8,10 @@ import { container } from "@/components/site/ui";
 import { featureCategories, features } from "@/content/site";
 import { Related } from "@/components/site/Related";
 import { seo } from "@/lib/seo";
+import { textParams } from "@/lib/search-params";
 
 export const Route = createFileRoute("/features")({
-  validateSearch: z.object({ category: z.string().optional() }),
+  validateSearch: textParams("category"),
   head: () =>
     seo(
       "NEXORA7 Features — All Ten Tools in One Platform",
