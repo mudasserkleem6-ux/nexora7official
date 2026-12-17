@@ -85,7 +85,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-const siteTitle = `${brand.name} Official — ${brand.tagline}`;
+const siteTitle = `${brand.name} – Official Website`;
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: ({ matches }) => {
@@ -114,8 +114,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ],
       links: [
         { rel: "stylesheet", href: appCss },
-        { rel: "icon", type: "image/png", sizes: "192x192", href: "/favicon.png" },
-        { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+        { rel: "icon", type: "image/png", sizes: "192x192", href: `${brand.url}${brand.mark}` },
+        {
+          rel: "apple-touch-icon",
+          sizes: "180x180",
+          href: `${brand.url}/apple-touch-icon.png`,
+        },
         // Fonts are local files (see @font-face in styles.css); the two used in the opening screen load early.
         { rel: "preload", as: "font", type: "font/woff2", href: bodyFont, crossOrigin: "anonymous" },
         { rel: "preload", as: "font", type: "font/woff2", href: headingFont, crossOrigin: "anonymous" },
@@ -143,7 +147,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             "@type": "Organization",
             "@id": `${origin}/#organization`,
             name: brand.name,
-            alternateName: brand.team,
+            alternateName: `${brand.name} Official`,
             slogan: brand.tagline,
             email: brand.email,
             url: `${origin}/`,

@@ -13,7 +13,7 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/")({
   head: () =>
     seo(
-      "NEXORA7 Official — Digital Platform by The Nexorians",
+      "NEXORA7 – Official Website",
       "The official NEXORA7 digital platform by The Nexorians: search, news, sports, weather, AI tools and games in one place. v7.0 launches 1 January 2027.",
       { path: "/media/nexora7-share-home.jpg", alt: "The NEXORA7 3D core above the NEXORA7 name, with the tagline Next Level Aura" },
     ),
