@@ -6,9 +6,8 @@ import { HeroCore } from "@/components/site/HeroCore";
 import { SectionLabel } from "@/components/site/PageHero";
 import { Reveal, RevealText } from "@/components/site/Reveal";
 import { btnGhost, btnPrimary, container, sectionY } from "@/components/site/ui";
-import { announcements, brand, features, formatDate, overview, pcDownload, team, vision } from "@/content/site";
+import { announcements, brand, features, formatDate, overview, projectArchive, team, vision } from "@/content/site";
 import { seo } from "@/lib/seo";
-import shareImage from "@/assets/share-home.jpg.asset.json";
 
 // The share image is a 1200x630 capture of this page's own opening screen.
 export const Route = createFileRoute("/")({
@@ -16,7 +15,7 @@ export const Route = createFileRoute("/")({
     seo(
       "NEXORA7 Official — Digital Platform by The Nexorians",
       "The official NEXORA7 digital platform by The Nexorians: search, news, sports, weather, AI tools and games in one place. v7.0 launches 1 January 2027.",
-      { path: shareImage.url, alt: "The NEXORA7 3D core above the NEXORA7 name, with the tagline Next Level Aura" },
+      { path: "/media/nexora7-share-home.jpg", alt: "The NEXORA7 3D core above the NEXORA7 name, with the tagline Next Level Aura" },
     ),
   component: Index,
 });
@@ -185,13 +184,13 @@ function Index() {
           <SectionLabel as="h2" index="05">Download</SectionLabel>
           <div className="mt-12 grid md:grid-cols-2">
             <Reveal className="border-t border-border py-10 md:pr-12">
-              <p className="label-mono text-muted-foreground">PC version</p>
+              <p className="label-mono text-muted-foreground">GitHub source archive</p>
               <h3 className="display mt-4 text-5xl">NEXORA7 {brand.version}</h3>
               <p className="mt-4 text-muted-foreground">
-                {pcDownload.size} · {pcDownload.format} · launching {brand.launchLabel}
+                {projectArchive.format} · not a Windows installer
               </p>
               <Link to="/downloads" className={`${btnPrimary} mt-8`}>
-                Get the PC edition
+                Get the source ZIP
               </Link>
             </Reveal>
             <Reveal delay={0.1} className="border-t border-border py-10 md:border-l md:pl-12">

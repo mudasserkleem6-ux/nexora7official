@@ -1,11 +1,3 @@
-import markAsset from "@/assets/nexora-mark-clear.webp.asset.json";
-import markSmallAsset from "@/assets/nexora-mark-96.webp.asset.json";
-import releaseVideo from "@/assets/announce-release.mp4.asset.json";
-import releasePoster from "@/assets/announce-release-poster.webp.asset.json";
-import demoVideo from "@/assets/announce-demo.mp4.asset.json";
-import demoPoster from "@/assets/announce-demo-poster.webp.asset.json";
-import teaserImage from "@/assets/teaser-launch.webp.asset.json";
-
 /** Single source of truth for brand facts. Only confirmed information belongs here. */
 export const brand = {
   name: "NEXORA7",
@@ -16,9 +8,8 @@ export const brand = {
   email: "nexora07official@gmail.com",
   whatsapp: "https://whatsapp.com/channel/0029Vb70aYo8F2pErEPzxd3L",
   tiktok: "https://tiktok.com/@nexora7official",
-  mark: markAsset.url,
-  /** 96px copy of the mark for the header and footer, where it shows at 32px. */
-  markSmall: markSmallAsset.url,
+  mark: "/favicon.png",
+  markSmall: "/favicon.png",
   version: "v7.0",
   launchDate: "2027-01-01",
   launchLabel: "1 January 2027",
@@ -206,7 +197,7 @@ export const announcements: Announcement[] = [
     title: "Release date confirmed",
     body: "After months of development, we're excited to announce that NEXORA7 v7.0 will be released on 1 January 2027. Get ready for the next level experience.",
     note: "Updated 12 December 2026. First published 5 March 2026 with an earlier date of 19 March 2026.",
-    video: { src: releaseVideo.url, poster: releasePoster.url, width: 1280, height: 720 },
+    video: { src: "/media/announce-release.mp4", poster: "/media/announce-release-poster.webp", width: 1280, height: 720 },
   },
   {
     id: "mobile-edition-teaser",
@@ -215,7 +206,7 @@ export const announcements: Announcement[] = [
     kicker: "Coming soon",
     title: "Dashboard and mobile app, launching together",
     body: "Your future of tech is on the horizon. Stay tuned for more updates about NEXORA7 features. The mobile edition is still in development.",
-    image: { src: teaserImage.url, alt: "NEXORA7 teaser poster: dashboard and mobile app launching together" },
+    image: { src: "/media/teaser-launch.webp", alt: "NEXORA7 teaser poster: dashboard and mobile app launching together" },
   },
   {
     id: "official-demo",
@@ -224,21 +215,14 @@ export const announcements: Announcement[] = [
     kicker: "Video demo",
     title: "The official demo of NEXORA7 v7.0",
     body: "The official demo of NEXORA7 v7.0, presented by the Nexorians. Stay tuned for the final launch on 1 January 2027.",
-    video: { src: demoVideo.url, poster: demoPoster.url, width: 576, height: 336 },
+    video: { src: "/media/announce-demo.mp4", poster: "/media/announce-demo-poster.webp", width: 576, height: 336 },
   },
 ];
 
-export const pcDownload = {
-  // The existing download destination from the original NEXORA7 site.
-  url: "https://nexora7official.netlify.app/Nexora7%20v7.0.rar",
-  fileName: "Nexora7 v7.0.rar",
-  size: "109.5 MB",
-  format: "RAR archive",
-  contents: [
-    { name: "Nexora7 OS_Edition.msi", size: "105 MB", note: "All features work. Your login is not kept, to protect the PC it is attached to." },
-    { name: "Nexora7 Web_Edition.msi", size: "7.5 MB", note: "Your login is kept. PC features are not available." },
-    { name: "Must Read.rtf", size: "1 KB", note: "A short note from the team explaining the two editions." },
-  ],
+export const projectArchive = {
+  url: "https://github.com/mudasserkleem6-ux/nexora7official/archive/refs/tags/nexora7-v7.0-download.zip",
+  fileName: "nexora7official-nexora7-v7.0-download.zip",
+  format: "GitHub source ZIP",
 } as const;
 
 export const team = [
@@ -343,9 +327,9 @@ export const helpArticles: HelpArticle[] = [
     section: "Installation Guide",
     title: "Installing NEXORA7 on a PC",
     body: [
-      "Download the PC edition from the Downloads page. It arrives as a single archive named Nexora7 v7.0.rar (109.5 MB).",
-      "Extract the archive with a tool that opens RAR files, such as WinRAR or 7-Zip.",
-      "Inside you will find two Windows installers and a short note called Must Read. Run the installer for the edition you want and follow its steps.",
+      "The Downloads page currently links to a ZIP snapshot of the NEXORA7 project source on GitHub, not a Windows installer.",
+      "Extract it with the built-in Windows tool or another ZIP utility to inspect the project files.",
+      "A ready-to-install PC edition is not available from this source archive.",
     ],
   },
   {
@@ -391,8 +375,8 @@ export const helpArticles: HelpArticle[] = [
     section: "Troubleshooting",
     title: "The downloaded file will not open",
     body: [
-      "The PC download is a RAR archive, which Windows may not open by itself. Install WinRAR or 7-Zip, then extract it.",
-      "If the archive reports an error, the download may have been interrupted. The complete file is 109.5 MB; download it again if yours is smaller.",
+      "The Downloads page links to a GitHub ZIP snapshot of the project source, not a PC installer. Extract it with the built-in Windows tool or another ZIP utility.",
+      "If the archive reports an error, download it again from GitHub and retry the extraction.",
     ],
   },
   {

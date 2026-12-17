@@ -91,7 +91,7 @@ function LegalPage() {
               <Clause number="01" title="What this policy covers">
                 <p>
                   This policy describes how this website handles information. It does not describe the NEXORA7 software
-                  itself; the note included with the download explains how its two editions treat your login.
+                  itself.
                 </p>
               </Clause>
               <Clause number="02" title="Information you give us">
@@ -117,7 +117,7 @@ function LegalPage() {
                   items={[
                     "Our hosting provider, which serves the pages, images and videos and stores contact messages.",
                     "Google Fonts, which serves the typefaces.",
-                    "Netlify, which serves the PC download file from nexora7official.netlify.app.",
+                    "GitHub, which hosts the NEXORA7 project source ZIP linked from the Downloads page.",
                   ]}
                 />
                 <p>Links to WhatsApp and TikTok take you to those services, which follow their own privacy policies.</p>

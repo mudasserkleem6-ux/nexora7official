@@ -85,7 +85,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-const siteTitle = `${brand.name} — ${brand.tagline}`;
+const siteTitle = `${brand.name} Official — ${brand.tagline}`;
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: ({ matches }) => {
@@ -100,6 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
         { title: siteTitle },
         { name: "description", content: brand.description },
+        { name: "application-name", content: brand.name },
         { name: "author", content: "Mudasser Kleem & Hamza Najam · The Nexorians" },
         { name: "theme-color", content: "#0b0a12" },
         { name: "robots", content: "index, follow, max-image-preview:large" },
@@ -146,7 +147,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             slogan: brand.tagline,
             email: brand.email,
             url: `${origin}/`,
-            logo: { "@type": "ImageObject", url: `${origin}${brand.mark}`, width: 320, height: 320 },
+            logo: { "@type": "ImageObject", url: `${origin}${brand.mark}`, width: 192, height: 192 },
             sameAs: [brand.whatsapp, brand.tiktok],
             founder: [
               { "@type": "Person", name: "Muhammad Mudasser Kleem" },

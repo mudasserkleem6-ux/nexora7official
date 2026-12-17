@@ -8,7 +8,6 @@ import { announcementCategories, announcements, formatDate, type Announcement } 
 import { Related } from "@/components/site/Related";
 import { seo } from "@/lib/seo";
 import { textParams } from "@/lib/search-params";
-import shareImage from "@/assets/share-announcements.jpg.asset.json";
 
 export const Route = createFileRoute("/announcements")({
   validateSearch: textParams("q", "category"),
@@ -16,7 +15,7 @@ export const Route = createFileRoute("/announcements")({
     seo(
       "NEXORA7 Announcements — Release News and Updates",
       "Official NEXORA7 announcements from The Nexorians: the v7.0 release date, version updates, the official demo video and development news.",
-      { path: shareImage.url, alt: "Still from the NEXORA7 v7.0 release date announcement video" },
+      { path: "/media/nexora7-share-announcements.jpg", alt: "Still from the NEXORA7 v7.0 release date announcement video" },
     ),
   component: AnnouncementsPage,
 });
