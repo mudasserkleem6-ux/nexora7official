@@ -8,6 +8,7 @@ import { btnDisabled, btnPrimary, container } from "@/components/site/ui";
 import { brand, projectArchive } from "@/content/site";
 import { Related } from "@/components/site/Related";
 import { seo } from "@/lib/seo";
+import demoPcPreview from "@/assets/downloads/DEMO.png";
 
 export const Route = createFileRoute("/downloads")({
   head: () => ({
@@ -28,22 +29,23 @@ function Spec({ term, children }: { term: string; children: ReactNode }) {
   );
 }
 
-/** Drawn device outlines: a product preview that shows no invented screenshots. */
 function LaptopPreview() {
   return (
-    <div className="float-slow mx-auto w-full max-w-md px-7">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-t-md border border-input bg-card">
-        <div aria-hidden className="nebula absolute inset-0" />
-        <img
-          src={brand.mark}
-          alt="NEXORA7 logo on a laptop outline, representing the PC version"
-          width={256}
-          height={256}
-          className="absolute left-1/2 top-1/2 size-28 -translate-x-1/2 -translate-y-1/2"
-        />
-        <span className="label-mono absolute bottom-4 left-4 text-muted-foreground">PC · {brand.version}</span>
+    <div className="float-slow mx-auto w-full max-w-xl px-4 sm:px-7">
+      <div className="relative rounded-[1.1rem] border border-input bg-card p-2 shadow-[0_30px_80px_-35px_rgba(34,211,238,0.55)]">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[0.75rem] bg-[#07111f]">
+          <img
+            src={demoPcPreview}
+            alt="NEXORA7 PC version preview"
+            width={1280}
+            height={960}
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <div className="absolute bottom-0 left-1/2 h-1 w-16 -translate-x-1/2 translate-y-[0.5rem] rounded-b-full bg-border" />
       </div>
-      <div className="mx-auto h-2.5 w-[112%] -translate-x-[5.4%] rounded-b-md border border-t-0 border-input bg-card" />
+      <div className="mx-auto h-2.5 w-[68%] rounded-b-[1.5rem] border border-t-0 border-input bg-card" />
+      <div className="mx-auto h-3 w-[42%] rounded-b-md border border-t-0 border-input bg-card" />
     </div>
   );
 }
@@ -52,7 +54,10 @@ function PhonePreview() {
   return (
     <div className="float-slow mx-auto w-44">
       <div className="relative aspect-[9/19] overflow-hidden rounded-[1.4rem] border border-dashed border-input bg-card/60">
-        <span aria-hidden className="absolute left-1/2 top-3 h-1 w-10 -translate-x-1/2 rounded-full bg-border" />
+        <span
+          aria-hidden
+          className="absolute left-1/2 top-3 h-1 w-10 -translate-x-1/2 rounded-full bg-border"
+        />
         <img
           src={brand.mark}
           alt="NEXORA7 logo on a phone outline, representing the mobile version in development"
@@ -61,7 +66,9 @@ function PhonePreview() {
           loading="lazy"
           className="absolute left-1/2 top-1/2 size-20 -translate-x-1/2 -translate-y-1/2 opacity-50"
         />
-        <span className="label-mono absolute inset-x-0 bottom-5 text-center text-muted-foreground">In development</span>
+        <span className="label-mono absolute inset-x-0 bottom-5 text-center text-muted-foreground">
+          In development
+        </span>
       </div>
     </div>
   );
@@ -123,7 +130,9 @@ function DownloadsPage() {
               <Spec term="Current version">Nexora7 {brand.version}, not released yet</Spec>
               <Spec term="File size">Not available until the file is published</Spec>
               <Spec term="Release">In development. No release date has been announced.</Spec>
-              <Spec term="Compatibility">Supported phones and system versions have not been announced yet.</Spec>
+              <Spec term="Compatibility">
+                Supported phones and system versions have not been announced yet.
+              </Spec>
             </dl>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
               <button type="button" disabled aria-describedby="mobile-note" className={btnDisabled}>
